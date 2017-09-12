@@ -56,7 +56,7 @@ This moves to the next step.
 - **`LogTo(ILog log)`:** Will cause errors to be logged to the specified log. This is not ILog from log4net, but a similar
   interface with a small subset of log4net methods.
 - **`SaveStatistics()`:** If invoked, statistics about the batch execution is saved after it finishes. The table to store this in is created (if it does not already exist) in the storage account linked to the batch account.
-- **`DontSaveStatistics()`:** Specifically state that statistics should not be saved. This is default and you don't need to invoke this, but it is never wrong to be verbatim.
+- **`DontSaveStatistics()`:** Specifically state that statistics should not be saved. This is default and you don't need to invoke this, but it is never wrong to be specific.
 - **`SetTimeoutInMinutes(int minutes)`:** Specifies the timeout, in minutes, after which the Watts.Azure will throw an exception unless all tasks have reached the completed state.
 - **`ExecuteRScript(string scriptFileName)`:** Specifies the file containing the R script to execute in Azure Batch. 
    This moves the process to the next step (7.1).
