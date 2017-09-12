@@ -72,7 +72,7 @@ This moves to the next step.
 - **`GetBatchExecution()`:** Finalizes the building process and returns a BatchExecutionBase ready to execute.
 
 **Step 7.2: ExecutableBatchCreation**
-- **`UsingExecutableInfo(BatchExecutableInfo execInfo):`** Specify the names of the input and application containers. This is already handled by Watts.Azure, so this is only relevant in case you want to override the names it has generated (which are application<some guid> and input<some guid>.
+- **`UsingExecutableInfo(BatchExecutableInfo execInfo):`** Specify the names of the input and application containers. This is already handled by Watts.Azure, so this is only relevant in case you want to override the names it has generated (which are application`<some guid>` and input`<some guid>`).
 - **`WithApplicationPackageReference(ApplicationPackageReference packageReference)`:** Adds a application package reference. This requires you to upload an application package through the Azure Portal in advance.
 - **`WithAdditionalScriptExecutionArgument(string arg)`:** By default the executable will receive the path to the input file it is to process, so this adds an extra argument. This method can be invoked as many times as necessary.
 - **`GetBatchExecution()`:** Finalizes the building process and returns a BatchExecutionBase ready to execute.
