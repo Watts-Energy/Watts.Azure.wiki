@@ -52,7 +52,7 @@ This moves to the next step.
 - **`ReportingProgressUsing(Action<string> progressDelegate)`:**
    An action delegate to report progress on. 
 - **`ReportProgressToConsole()`:** Equivalent to ReportProgressUsing(Console.WriteLine).
-- **`UploadOutputTo(BatchOutputContainer outputContainer)`:** Will cause the output of each task to be uploaded to blob storage in the output container.
+- **`DownloadOutput`:** Will cause the output of each task to be downloaded. The stdout and stderr of the task is stored as lists of strings in the batch execution and can be retrieved after the task finishes.
 - **`LogTo(ILog log)`:** Will cause errors to be logged to the specified log. This is not ILog from log4net, but a similar
   interface with a small subset of log4net methods.
 - **`SaveStatistics()`:** If invoked, statistics about the batch execution is saved after it finishes. The table to store this in is created (if it does not already exist) in the storage account linked to the batch account.
@@ -76,5 +76,8 @@ This moves to the next step.
 - **`WithApplicationPackageReference(ApplicationPackageReference packageReference)`:** Adds a application package reference. This requires you to upload an application package through the Azure Portal in advance.
 - **`WithAdditionalScriptExecutionArgument(string arg)`:** By default the executable will receive the path to the input file it is to process, so this adds an extra argument. This method can be invoked as many times as necessary.
 - **`GetBatchExecution()`:** Finalizes the building process and returns a BatchExecutionBase ready to execute.
+
+Once the tasks have finished, you can retrieve the output of all tasks using ```GetExecutionOutput()```.
+This returns a list of TaskOutput entities which hold the stdout and stderr lines in the StdOut and StdErr properties respectively.
 
 
